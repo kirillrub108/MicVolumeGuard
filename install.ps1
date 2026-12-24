@@ -25,7 +25,10 @@ Get-Process MicVolumeGuard -ErrorAction SilentlyContinue | Stop-Process -Force -
 Start-Sleep -Milliseconds 500
 
 Copy-Item $srcExe $exePath -Force
-Copy-Item (Join-Path $sourceDir 'MicVolumeGuard.cs') (Join-Path $installDir 'MicVolumeGuard.cs') -Force
+$srcCs = Join-Path $sourceDir 'MicVolumeGuard.cs'
+if (Test-Path $srcCs) {
+    Copy-Item $srcCs (Join-Path $installDir 'MicVolumeGuard.cs') -Force
+}
 
 # 1. Autostart at user logon (current user only)
 $runKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
